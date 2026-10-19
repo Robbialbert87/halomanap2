@@ -28,6 +28,11 @@ Route::get('/apresiasi', [App\Http\Controllers\ApresiasiController::class, 'crea
 Route::post('/apresiasi', [App\Http\Controllers\ApresiasiController::class, 'store'])->name('apresiasi.store');
 Route::get('/apresiasi/sukses', [App\Http\Controllers\ApresiasiController::class, 'success'])->name('apresiasi.sukses');
 
+// ── BIMBINGAN ROHANI (public) ─────────────────────────────────────────────────
+Route::get('/bimbingan-rohani', [App\Http\Controllers\BimbinganRohaniController::class, 'create'])->name('bimbingan-rohani.create');
+Route::post('/bimbingan-rohani', [App\Http\Controllers\BimbinganRohaniController::class, 'store'])->name('bimbingan-rohani.store');
+Route::get('/bimbingan-rohani/sukses/{kode}', [App\Http\Controllers\BimbinganRohaniController::class, 'success'])->name('bimbingan-rohani.sukses');
+
 // ── PROTECTED (auth required) ─────────────────────────────────────────────────
 Route::middleware('auth')->group(function () {
 
@@ -151,6 +156,18 @@ Route::middleware('auth')->group(function () {
         // Apresiasi
         Route::get('apresiasi', [App\Http\Controllers\Admin\ApresiasiController::class, 'index'])->name('apresiasi.index');
 
+        // Bimbingan Rohani
+        Route::get('bimbingan-rohani', [App\Http\Controllers\Admin\BimbinganRohaniController::class, 'index'])->name('bimbingan-rohani.index');
+        Route::post('bimbingan-rohani/{bimbinganRohani}/status', [App\Http\Controllers\Admin\BimbinganRohaniController::class, 'updateStatus'])->name('bimbingan-rohani.status');
+        Route::post('bimbingan-rohani/{bimbinganRohani}/jadwal', [App\Http\Controllers\Admin\BimbinganRohaniController::class, 'updateJadwal'])->name('bimbingan-rohani.jadwal');
+
+        // Jadwal Rohani
+        Route::get('jadwal-rohani', [App\Http\Controllers\Admin\JadwalRohaniController::class, 'index'])->name('jadwal-rohani.index');
+        Route::post('jadwal-rohani', [App\Http\Controllers\Admin\JadwalRohaniController::class, 'store'])->name('jadwal-rohani.store');
+        Route::put('jadwal-rohani/{jadwalRohani}', [App\Http\Controllers\Admin\JadwalRohaniController::class, 'update'])->name('jadwal-rohani.update');
+        Route::post('jadwal-rohani/{jadwalRohani}/toggle', [App\Http\Controllers\Admin\JadwalRohaniController::class, 'toggleAktif'])->name('jadwal-rohani.toggle');
+        Route::delete('jadwal-rohani/{jadwalRohani}', [App\Http\Controllers\Admin\JadwalRohaniController::class, 'destroy'])->name('jadwal-rohani.destroy');
+
         // Laporan
         Route::get('laporan', [App\Http\Controllers\Admin\LaporanController::class, 'index'])->name('laporan');
         Route::get('laporan/export-pdf', [App\Http\Controllers\Admin\LaporanController::class, 'exportPdf'])->name('laporan.export-pdf');
@@ -204,6 +221,10 @@ Route::middleware('auth')->group(function () {
         Route::post('dispositions/{history}/eskalasi', [App\Http\Controllers\HeadUnit\DispositionController::class, 'eskalasi'])->name('dispositions.eskalasi');
         Route::get('/dalam-penanganan',         [App\Http\Controllers\HeadUnit\DalamPenangananController::class, 'index'])->name('dalam-penanganan');
         Route::get('/riwayat',                  [App\Http\Controllers\HeadUnit\RiwayatController::class, 'index'])->name('riwayat');
+
+        // Bimbingan Rohani (unit terkait)
+        Route::get('bimbingan-rohani', [App\Http\Controllers\HeadUnit\BimbinganRohaniController::class, 'index'])->name('bimbingan-rohani.index');
+        Route::post('bimbingan-rohani/{bimbinganRohani}/status', [App\Http\Controllers\HeadUnit\BimbinganRohaniController::class, 'updateStatus'])->name('bimbingan-rohani.status');
     });
 
     // ── KEPALA UNIT ───────────────────────────────────────────────────────────

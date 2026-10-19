@@ -97,13 +97,33 @@ class AppServiceProvider extends ServiceProvider
                     ->latest()
                     ->get()
                     ->filter(function ($n) {
+                        // Notifikasi bimbingan rohani (bukan tiket)
+                        if ($n->data['bimbingan_kode'] ?? null) return true;
                         if (!($n->data['ticket_id'] ?? null)) return false;
                         return Ticket::where('id', $n->data['ticket_id'])->exists();
                     });
 
                 $appNotifCount = $allAppNotifs->count();
 
-                $appNotifs = $allAppNotifs->take(15)->map(function ($n) use ($roleRoute) {
+                $appNotifs = $allAppNotifs->take(15)->map(function ($n) use ($roleRoute, $user) {
+                        // Link ke panel bimbingan rohani sesuai role
+                        if ($n->data['bimbingan_kode'] ?? null) {
+                            $bimbinganRoute = \App\Services\RoleMenuService::getRoleGroup($user) === 'head_unit'
+                                ? 'head-unit.bimbingan-rohani.index'
+                                : 'admin.bimbingan-rohani.index';
+
+                            return [
+                                'id'            => $n->id,
+                                'ticket_number' => $n->data['bimbingan_kode'],
+                                'title'         => $n->title,
+                                'type'          => $n->type,
+                                'category'      => null,
+                                'time'          => $n->created_at->diffForHumans(),
+                                'notif_type'    => 'new',
+                                'url'           => route($bimbinganRoute),
+                            ];
+                        }
+
                         $ticketId = $n->data['ticket_id'] ?? 0;
                         $workflowUuid = $n->data['workflow_uuid'] ?? null;
 

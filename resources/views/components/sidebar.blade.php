@@ -53,6 +53,16 @@
                 <span class="text-sm font-medium">Apresiasi</span>
             </a>
 
+            <a href="{{ route('admin.bimbingan-rohani.index') }}" class="flex items-center gap-3 px-3 py-2.5 {{ request()->routeIs('admin.bimbingan-rohani.*') ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }} rounded-lg transition-colors">
+                <i class="fa-solid fa-hands-praying w-5 text-center"></i>
+                <span class="text-sm font-medium">Bimbingan Rohani</span>
+            </a>
+
+            <a href="{{ route('admin.jadwal-rohani.index') }}" class="flex items-center gap-3 px-3 py-2.5 {{ request()->routeIs('admin.jadwal-rohani.*') ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }} rounded-lg transition-colors">
+                <i class="fa-solid fa-calendar-alt w-5 text-center"></i>
+                <span class="text-sm font-medium">Jadwal Rohani</span>
+            </a>
+
             {{-- ======================== MASTER DATA ======================== --}}
             @php $hasMaster = auth()->user()->can('manage-roles') || auth()->user()->can('manage-users') || auth()->user()->can('manage-jabatans') || auth()->user()->can('manage-units') || auth()->user()->can('manage-rooms') || auth()->user()->can('manage-categories'); @endphp
             @if($hasMaster)
@@ -339,6 +349,11 @@
             <a href="{{ route('head-unit.riwayat') }}" class="flex items-center gap-3 px-3 py-2.5 {{ request()->routeIs('head-unit.riwayat') || (request()->routeIs('head-unit.dispositions.show') && str_contains(url()->previous(), 'riwayat')) ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }} rounded-lg transition-colors">
                 <i class="fa-solid fa-clock-rotate-left w-5 text-center"></i>
                 <span class="text-sm font-medium">Riwayat Pengaduan</span>
+            </a>
+
+            <a href="{{ route('head-unit.bimbingan-rohani.index') }}" class="flex items-center gap-3 px-3 py-2.5 {{ request()->routeIs('head-unit.bimbingan-rohani.*') ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }} rounded-lg transition-colors">
+                <i class="fa-solid fa-hands-praying w-5 text-center"></i>
+                <span class="text-sm font-medium">Bimbingan Rohani</span>
             </a>
 
             <div class="pt-4 pb-1">

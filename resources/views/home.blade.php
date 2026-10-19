@@ -135,7 +135,42 @@
                 </div>
             </section>
 
-            <!-- FOOTER DESKTOP -->
+            {{-- Banner Bimbingan Rohani Desktop --}}
+            <section class="pb-16">
+                <div class="max-w-7xl mx-auto px-6">
+                    <div class="bg-white/80 backdrop-blur-xl rounded-2xl p-6 lg:p-8 shadow-sm border border-white/30" style="background: linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.5) 100%);">
+                        <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                            <div class="flex-1">
+                                <h2 class="text-2xl font-bold text-gray-800 font-heading mb-2">LAYANAN KHUSUS PENDAMPINGAN BATIN & DOA</h2>
+                                <p class="text-base text-emerald-700 font-semibold mb-3">Layanan Bimbingan Rohani: Kami Siap Membantu Anda Merasa Lebih Tenang</p>
+                                <p class="text-sm text-gray-500 leading-relaxed mb-4 max-w-3xl">
+                                    Layanan bimbingan rohani yang inklusif, sukarela, dan menghormati keyakinan pasien maupun keluarga.
+                                </p>
+                                <div class="flex flex-wrap gap-3 mb-4">
+                                    <div class="bg-emerald-50/70 rounded-xl px-3.5 py-2.5 border border-emerald-100 text-[11px] text-gray-700 flex items-center gap-2"><i class="fa-solid fa-check-circle text-emerald-500"></i> <span><strong>Untuk Siapa Saja</strong> — Pasien rawat inap & keluarga, tanpa biaya tambahan.</span></div>
+                                    <div class="bg-blue-50/70 rounded-xl px-3.5 py-2.5 border border-blue-100 text-[11px] text-gray-700 flex items-center gap-2"><i class="fa-solid fa-check-circle text-emerald-500"></i> <span><strong>Lintas Agama</strong> — Islam, Kristen Protestan, Katolik, Hindu, Buddha.</span></div>
+                                    <div class="bg-violet-50/70 rounded-xl px-3.5 py-2.5 border border-violet-100 text-[11px] text-gray-700 flex items-center gap-2"><i class="fa-solid fa-check-circle text-emerald-500"></i> <span><strong>Privasi Terjaga</strong> — Etis, penuh empati & rahasia.</span></div>
+                                </div>
+                                <p class="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2.5">Ketersediaan Pembimbing Rohani Resmi</p>
+                                <div class="flex flex-wrap gap-2">
+                                    @foreach(['Islam', 'Kristen Protestan', 'Katolik', 'Hindu', 'Buddha'] as $agamaChip)
+                                    <span class="inline-flex items-center gap-1.5 bg-white/80 border border-emerald-100 text-emerald-700 text-[11px] font-semibold px-3 py-1.5 rounded-full shadow-sm">
+                                        <i class="fa-solid fa-circle-check text-emerald-500 text-[10px]"></i> {{ $agamaChip }}
+                                    </span>
+                                    @endforeach
+                                </div>
+                            </div>
+                            <div class="flex-shrink-0">
+                                <a href="{{ route('bimbingan-rohani.create') }}" class="inline-flex items-center justify-center bg-gradient-to-br from-emerald-500 to-emerald-700 hover:from-emerald-600 hover:to-emerald-800 text-white font-bold px-8 py-4 rounded-2xl transition-all shadow-lg shadow-emerald-200/50 hover:shadow-xl active:scale-[0.98]">
+                                    <i class="fa-solid fa-hands-praying mr-2"></i> Ajukan Permintaan Bimbingan Rohani
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {{-- Footer DESKTOP --}}
             <footer class="bg-gray-900 text-gray-400 py-12">
                 <div class="max-w-7xl mx-auto px-6">
                     <div class="grid grid-cols-3 gap-8 mb-8">
@@ -308,6 +343,38 @@
                     </form>
                 </div>
 
+                {{-- Banner Bimbingan Rohani Mobile --}}
+                <div class="anim-fade bg-white/80 backdrop-blur-xl rounded-2xl shadow-sm border border-white/30 p-5 mb-5" style="animation-delay:0.25s;background: linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.5) 100%);">
+                    <div class="flex items-start gap-3 mb-4">
+                        <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-md shadow-emerald-200/50 flex-shrink-0">
+                            <i class="fa-solid fa-hands-praying text-white text-lg"></i>
+                        </span>
+                        <div>
+                            <h3 class="font-bold text-gray-800 text-sm font-heading">LAYANAN KHUSUS PENDAMPINGAN BATIN & DOA</h3>
+                            <p class="text-[11px] text-emerald-700 font-semibold">Layanan Bimbingan Rohani: Kami Siap Membantu Anda Merasa Lebih Tenang</p>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-gray-500 leading-relaxed mb-3">
+                        Layanan bimbingan rohani yang inklusif, sukarela, dan menghormati keyakinan pasien maupun keluarga.
+                    </p>
+                    <ul class="space-y-1.5 mb-4">
+                        <li class="text-[11px] text-gray-600 flex items-center gap-2"><i class="fa-solid fa-check-circle text-emerald-500"></i> <span><strong>Untuk Siapa Saja</strong> — Pasien rawat inap & keluarga, tanpa biaya tambahan.</span></li>
+                        <li class="text-[11px] text-gray-600 flex items-center gap-2"><i class="fa-solid fa-check-circle text-emerald-500"></i> <span><strong>Lintas Agama</strong> — Islam, Kristen Protestan, Katolik, Hindu, Buddha.</span></li>
+                        <li class="text-[11px] text-gray-600 flex items-center gap-2"><i class="fa-solid fa-check-circle text-emerald-500"></i> <span><strong>Privasi Terjaga</strong> — Etis, penuh empati & rahasia.</span></li>
+                    </ul>
+                    <p class="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2.5">Ketersediaan Pembimbing Rohani Resmi</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        @foreach(['Islam', 'Kristen Protestan', 'Katolik', 'Hindu', 'Buddha'] as $agamaChip)
+                        <span class="inline-flex items-center gap-1.5 bg-white/80 border border-emerald-100 text-emerald-700 text-[10px] font-semibold px-2.5 py-1 rounded-full shadow-sm">
+                            <i class="fa-solid fa-circle-check text-emerald-500 text-[9px]"></i> {{ $agamaChip }}
+                        </span>
+                        @endforeach
+                    </div>
+                    <a href="{{ route('bimbingan-rohani.create') }}" class="w-full bg-gradient-to-br from-emerald-500 to-emerald-700 text-white font-semibold rounded-xl px-5 py-3.5 text-sm shadow-sm shadow-emerald-200/50 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-hands-praying"></i> Ajukan Permintaan Bimbingan Rohani
+                    </a>
+                </div>
+
                 {{-- Mobile Footer --}}
                 <div class="anim-fade bg-white/80 backdrop-blur-xl rounded-2xl shadow-sm border border-white/30 px-5 py-5 mb-4" style="animation-delay:0.3s;background: linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.5) 100%);">
                     <div class="flex items-center justify-center gap-5">
@@ -349,9 +416,9 @@
                     <i class="fa-solid fa-square-poll-vertical text-xl"></i>
                     <span class="text-[9px] font-medium">Survei</span>
                 </a>
-                <a href="{{ route('apresiasi.create') }}" class="flex flex-col items-center gap-0.5 w-14 py-1 {{ request()->is('apresiasi*') ? 'text-blue-600' : 'text-gray-400' }}">
-                    <i class="fa-solid fa-thumbs-up text-xl"></i>
-                    <span class="text-[9px] {{ request()->is('apresiasi*') ? 'font-semibold' : 'font-medium' }}">Apresiasi</span>
+                <a href="{{ route('bimbingan-rohani.create') }}" class="flex flex-col items-center gap-0.5 w-14 py-1 {{ request()->is('bimbingan-rohani*') ? 'text-emerald-600' : 'text-gray-400' }}">
+                    <i class="fa-solid fa-hands-praying text-xl"></i>
+                    <span class="text-[9px] {{ request()->is('bimbingan-rohani*') ? 'font-semibold' : 'font-medium' }}">Rohani</span>
                 </a>
             </nav>
         </div>

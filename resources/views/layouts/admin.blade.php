@@ -61,6 +61,18 @@
                 </span>
                 Apresiasi
             </a>
+            <a href="{{ route('admin.bimbingan-rohani.index') }}" class="flex items-center gap-2.5 px-2.5 py-2 text-gray-600 hover:bg-blue-50 rounded-xl transition-colors text-[13px]">
+                <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-sm shadow-emerald-200/50 flex-shrink-0">
+                    <i class="fa-solid fa-hands-praying text-white text-xs"></i>
+                </span>
+                Bimbingan Rohani
+            </a>
+            <a href="{{ route('admin.jadwal-rohani.index') }}" class="flex items-center gap-2.5 px-2.5 py-2 text-gray-600 hover:bg-blue-50 rounded-xl transition-colors text-[13px]">
+                <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-teal-400 to-teal-600 flex items-center justify-center shadow-sm shadow-teal-200/50 flex-shrink-0">
+                    <i class="fa-solid fa-calendar-alt text-white text-xs"></i>
+                </span>
+                Jadwal Rohani
+            </a>
 
             @php $hasMaster = auth()->user()->can('manage-roles') || auth()->user()->can('manage-users') || auth()->user()->can('manage-jabatans') || auth()->user()->can('manage-units') || auth()->user()->can('manage-rooms') || auth()->user()->can('manage-categories'); @endphp
             @if($hasMaster)
@@ -301,6 +313,12 @@
                     <i class="fa-solid fa-clock-rotate-left text-white text-xs"></i>
                 </span>
                 Riwayat Pengaduan
+            </a>
+            <a href="{{ route('head-unit.bimbingan-rohani.index') }}" class="flex items-center gap-2.5 px-2.5 py-2 text-gray-600 hover:bg-blue-50 rounded-xl transition-colors text-[13px]">
+                <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-sm shadow-emerald-200/50 flex-shrink-0">
+                    <i class="fa-solid fa-hands-praying text-white text-xs"></i>
+                </span>
+                Bimbingan Rohani
             </a>
 
             @elseif($mobileRoleGroup === 'direktur')
