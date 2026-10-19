@@ -29,6 +29,14 @@
     </div>
 
     {{-- Filter --}}
+    @php
+        $fmtTanggal = function ($v) {
+            if (!$v) return '';
+            if (preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $v, $m)) return "{$m[3]}/{$m[2]}/{$m[1]}";
+            if (preg_match('/^(\d{2})[\/\-](\d{2})[\/\-](\d{4})$/', $v)) return str_replace('-', '/', $v);
+            return '';
+        };
+    @endphp
     <div class="mb-4 flex flex-wrap items-end gap-2 justify-between">
         <form method="GET" class="flex flex-wrap items-end gap-2">
             <select name="status" onchange="this.form.submit()" class="bg-white border border-gray-200 text-xs rounded-xl px-3 py-2 focus:ring-emerald-500 focus:border-emerald-500">
@@ -39,13 +47,15 @@
             </select>
             <div>
                 <label class="block text-[10px] text-gray-400 mb-0.5">Dari Tanggal</label>
-                <input type="date" name="date_from" value="{{ request('date_from') }}" onchange="this.form.submit()"
-                    class="bg-white border border-gray-200 text-xs rounded-xl px-3 py-2 focus:ring-emerald-500 focus:border-emerald-500">
+                <input type="text" name="date_from" value="{{ $fmtTanggal(request('date_from')) }}" placeholder="dd/mm/yyyy"
+                    inputmode="numeric" autocomplete="off"
+                    class="bg-white border border-gray-200 text-xs rounded-xl px-3 py-2 w-28 focus:ring-emerald-500 focus:border-emerald-500">
             </div>
             <div>
                 <label class="block text-[10px] text-gray-400 mb-0.5">Sampai Tanggal</label>
-                <input type="date" name="date_to" value="{{ request('date_to') }}" onchange="this.form.submit()"
-                    class="bg-white border border-gray-200 text-xs rounded-xl px-3 py-2 focus:ring-emerald-500 focus:border-emerald-500">
+                <input type="text" name="date_to" value="{{ $fmtTanggal(request('date_to')) }}" placeholder="dd/mm/yyyy"
+                    inputmode="numeric" autocomplete="off"
+                    class="bg-white border border-gray-200 text-xs rounded-xl px-3 py-2 w-28 focus:ring-emerald-500 focus:border-emerald-500">
             </div>
             <button type="submit" class="bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs rounded-xl px-3 py-2 hover:bg-emerald-100">Filter</button>
             @if(request()->filled('status') || request()->filled('date_from') || request()->filled('date_to'))

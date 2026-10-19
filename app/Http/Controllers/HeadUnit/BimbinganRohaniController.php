@@ -19,7 +19,7 @@ class BimbinganRohaniController extends Controller
             ->whereNull('read_at')
             ->update(['read_at' => now()]);
 
-        $permohonan = $this->filterQuery($request)->paginate(20)->withQueryString();
+        $permohonan = $this->filterQuery($request)->reorder('created_at', 'desc')->paginate(20)->withQueryString();
 
         return view('head_unit.bimbingan_rohani.index', compact('permohonan'));
     }
@@ -31,10 +31,13 @@ class BimbinganRohaniController extends Controller
     {
         $data = $this->filterQuery($request)->get();
 
-        $periode = $request->filled('date_from') || $request->filled('date_to')
-            ? ($request->filled('date_from') ? \Carbon\Carbon::parse($request->date_from)->isoFormat('D MMM YYYY') : '...')
+        $from = $this->normalizeDate($request->date_from);
+        $to   = $this->normalizeDate($request->date_to);
+
+        $periode = $from || $to
+            ? ($from ? \Carbon\Carbon::createFromFormat('Y-m-d', $from)->isoFormat('D MMM YYYY') : '...')
                 . ' — '
-                . ($request->filled('date_to') ? \Carbon\Carbon::parse($request->date_to)->isoFormat('D MMM YYYY') : '...')
+                . ($to ? \Carbon\Carbon::createFromFormat('Y-m-d', $to)->isoFormat('D MMM YYYY') : '...')
             : 'Seluruh Periode';
 
         $ringkasan = [
@@ -51,21 +54,45 @@ class BimbinganRohaniController extends Controller
             ->setPaper('a4', 'landscape');
 
         $nama = 'laporan-bimbingan-rohani'
-            . ($request->filled('date_from') ? '-' . $request->date_from : '')
-            . ($request->filled('date_to') ? '-sd-' . $request->date_to : '')
+            . ($from ? '-' . $from : '')
+            . ($to ? '-sd-' . $to : '')
             . '.pdf';
 
         return $pdf->download($nama);
     }
 
+    /**
+     * Normalisasi tanggal filter: menerima Y-m-d maupun d/m/Y -> Y-m-d.
+     */
+    protected function normalizeDate(?string $value): ?string
+    {
+        if (!$value) {
+            return null;
+        }
+
+        $value = trim($value);
+
+        if (preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $value)) {
+            return $value;
+        }
+        if (preg_match('/^(\d{2})[\/\-](\d{2})[\/\-](\d{4})$/', $value, $m)) {
+            return "{$m[3]}-{$m[2]}-{$m[1]}";
+        }
+
+        return null;
+    }
+
     private function filterQuery(Request $request)
     {
+        $from = $this->normalizeDate($request->date_from);
+        $to   = $this->normalizeDate($request->date_to);
+
         return BimbinganRohani::with(['unit', 'room'])
             ->where('unit_id', auth()->user()->unit_id)
             ->orderBy('created_at')
             ->when($request->filled('status'), fn ($q) => $q->where('status', $request->status))
-            ->when($request->filled('date_from'), fn ($q) => $q->whereDate('created_at', '>=', $request->date_from))
-            ->when($request->filled('date_to'), fn ($q) => $q->whereDate('created_at', '<=', $request->date_to));
+            ->when($from, fn ($q) => $q->whereDate('created_at', '>=', $from))
+            ->when($to, fn ($q) => $q->whereDate('created_at', '<=', $to));
     }
 
     public function updateStatus(Request $request, BimbinganRohani $bimbinganRohani)
