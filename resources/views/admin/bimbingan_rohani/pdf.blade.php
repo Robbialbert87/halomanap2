@@ -131,11 +131,7 @@
 
     {{-- Tanda tangan petugas --}}
     <div class="ttd-footer">
-        <div class="kolom">
-            Pasien,
-            <div class="isi"></div>
-            <div class="nama">(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
-        </div>
+        <div class="kolom"></div>
         <div class="kolom"></div>
         <div class="kolom">
             Petugas Rohani / Admin,
