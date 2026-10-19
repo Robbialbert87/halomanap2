@@ -143,17 +143,25 @@
                             class="w-full bg-white/70 border border-gray-200 text-gray-900 text-sm rounded-xl focus:ring-emerald-500 focus:border-emerald-500 block p-2.5">
                     </div>
 
-                    {{-- Ruangan / Unit --}}
+                    {{-- Unit pelayanan + ruangan --}}
                     <div>
-                        <label class="block text-xs font-semibold text-gray-600 mb-1.5">Ruangan <span class="text-red-500">*</span></label>
-                        <select name="unit_id" required
+                        <label class="block text-xs font-semibold text-gray-600 mb-1.5">Unit Pelayanan <span class="text-red-500">*</span></label>
+                        <select name="unit_id" id="unit_id" required
                             class="w-full bg-white/70 border border-gray-200 text-gray-900 text-sm rounded-xl focus:ring-emerald-500 focus:border-emerald-500 block p-2.5">
-                            <option value="">-- Pilih Ruangan --</option>
+                            <option value="">-- Pilih Unit --</option>
                             @foreach($units as $unit)
                             <option value="{{ $unit->id }}" {{ old('unit_id') == $unit->id ? 'selected' : '' }}>
                                 {{ $unit->nama }}
                             </option>
                             @endforeach
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 mb-1.5">Ruangan <span class="text-red-500">*</span></label>
+                        <select name="room_id" id="room_id" required
+                            class="w-full bg-white/70 border border-gray-200 text-gray-900 text-sm rounded-xl focus:ring-emerald-500 focus:border-emerald-500 block p-2.5">
+                            <option value="">-- Pilih Unit dahulu --</option>
                         </select>
                     </div>
 
@@ -285,6 +293,33 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+    /* ---- Cascade: Unit -> Ruangan (seperti halaman pengaduan) ---- */
+    var roomsByUnit = @json($rooms);
+    var oldRoomId = '{{ old('room_id') }}';
+    var unitSelect = document.getElementById('unit_id');
+    var roomSelect = document.getElementById('room_id');
+
+    if (unitSelect && roomSelect) {
+        function updateRooms() {
+            var uid = unitSelect.value;
+            roomSelect.innerHTML = '<option value="">-- Pilih Ruangan --</option>';
+            if (uid && roomsByUnit[uid]) {
+                roomsByUnit[uid].forEach(function (room) {
+                    var opt = document.createElement('option');
+                    opt.value = room.id;
+                    opt.textContent = room.name;
+                    if (String(room.id) === String(oldRoomId)) opt.selected = true;
+                    roomSelect.appendChild(opt);
+                });
+            } else {
+                roomSelect.innerHTML = '<option value="">-- Pilih Unit dahulu --</option>';
+            }
+        }
+
+        unitSelect.addEventListener('change', updateRooms);
+        if (unitSelect.value) updateRooms();
+    }
+
     /* ---- Pemilih jadwal dinamis, satu kartu per hari (dari $jadwalPerAgama) ---- */
     var jadwalData = @json($jadwalPerAgama->toArray());
     var agamaSelect = document.getElementById('agamaSelect');

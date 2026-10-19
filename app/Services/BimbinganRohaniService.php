@@ -114,6 +114,8 @@ class BimbinganRohaniService
     public function kirimNotifikasiPermohonan(BimbinganRohani $item): void
     {
         $ruangan = $item->unit->nama ?? '-';
+        $kamar   = $item->room->name ?? '-';
+        $lokasi  = $ruangan . ($kamar !== '-' && $kamar !== '' ? " ({$kamar})" : '');
         $jadwal  = $item->jadwal_kunjungan
             ? $item->jadwal_kunjungan->isoFormat('dddd, D MMMM YYYY') . ' pukul ' . $item->jadwal_kunjungan->format('H:i') . ' WIB'
             : 'On-Call (menunggu konfirmasi petugas)';
@@ -128,7 +130,7 @@ class BimbinganRohaniService
                     "─────────────────────",
                     "🕌 *Agama:* {$item->agama}",
                     "🧑 *Pasien:* {$item->nama_pasien}",
-                    "🏥 *Ruangan:* {$ruangan}",
+                    "🏥 *Ruangan:* {$lokasi}",
                     "📋 *Kode:* {$item->kode_permohonan}",
                     "🙏 *Jenis Layanan:* {$layanan}",
                     "🗓️ *Jadwal:* {$jadwal}",
@@ -147,7 +149,7 @@ class BimbinganRohaniService
                 'user_id' => $kepala->id,
                 'type'    => 'bimbingan_rohani_baru',
                 'title'   => 'Permohonan Bimbingan Rohani Baru',
-                'message' => "{$item->nama_pasien} memohon bimbingan rohani di ruangan {$ruangan} ({$item->kode_permohonan}).",
+                'message' => "{$item->nama_pasien} memohon bimbingan rohani di ruangan {$lokasi} ({$item->kode_permohonan}).",
                 'data'    => [
                     'bimbingan_kode' => $item->kode_permohonan,
                     'unit_id'        => $item->unit_id,
@@ -162,7 +164,7 @@ class BimbinganRohaniService
                 "─────────────────────",
                 "Ada permohonan bimbingan rohani di unit Anda.",
                 "🧑 *Pasien:* {$item->nama_pasien}",
-                "🏥 *Ruangan:* {$ruangan}",
+                "🏥 *Ruangan:* {$lokasi}",
                 "🕌 *Agama:* {$item->agama}",
                 "📋 *Kode:* {$item->kode_permohonan}",
                 "🗓️ *Jadwal:* {$jadwal}",
@@ -178,7 +180,7 @@ class BimbinganRohaniService
             "─────────────────────",
             "📋 *Kode:* {$item->kode_permohonan}",
             "🧑 *Pasien:* {$item->nama_pasien}",
-            "🏥 *Ruangan:* {$ruangan}",
+            "🏥 *Ruangan:* {$lokasi}",
             "🗓️ *Jadwal Kunjungan:* {$jadwal}",
             "",
             "Petugas rohani akan mengunjungi sesuai jadwal di atas.",
@@ -198,7 +200,7 @@ class BimbinganRohaniService
         $now   = now();
         $batas = $now->copy()->addMinutes(30);
 
-        $items = BimbinganRohani::with('unit')
+        $items = BimbinganRohani::with(['unit', 'room'])
             ->whereNull('reminder_sent_at')
             ->whereIn('status', ['Pending', 'Diproses'])
             ->whereNotNull('jadwal_kunjungan')
@@ -210,6 +212,8 @@ class BimbinganRohaniService
 
         foreach ($items as $item) {
             $ruangan = $item->unit->nama ?? '-';
+            $kamar   = $item->room->name ?? '-';
+            $lokasi  = $ruangan . ($kamar !== '-' && $kamar !== '' ? " ({$kamar})" : '');
             $jadwal  = $item->jadwal_kunjungan->isoFormat('dddd, D MMMM YYYY')
                 . ' pukul ' . $item->jadwal_kunjungan->format('H:i') . ' WIB';
 
@@ -218,7 +222,7 @@ class BimbinganRohaniService
                 "─────────────────────",
                 "Petugas rohani akan berkunjung sebentar lagi:",
                 "🧑 *Pasien:* {$item->nama_pasien}",
-                "🏥 *Ruangan:* {$ruangan}",
+                "🏥 *Ruangan:* {$lokasi}",
                 "🗓️ *Jadwal:* {$jadwal}",
                 "📋 *Kode:* {$item->kode_permohonan}",
                 "",

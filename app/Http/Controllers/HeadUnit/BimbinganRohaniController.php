@@ -18,7 +18,7 @@ class BimbinganRohaniController extends Controller
             ->whereNull('read_at')
             ->update(['read_at' => now()]);
 
-        $query = BimbinganRohani::with('unit')
+        $query = BimbinganRohani::with(['unit', 'room'])
             ->where('unit_id', $user->unit_id)
             ->latest();
 

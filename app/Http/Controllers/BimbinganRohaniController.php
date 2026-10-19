@@ -3,10 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\BimbinganRohani;
+use App\Models\Room;
 use App\Models\Unit;
 use App\Services\BimbinganRohaniService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class BimbinganRohaniController extends Controller
 {
@@ -17,6 +19,7 @@ class BimbinganRohaniController extends Controller
     public function create()
     {
         $units  = Unit::orderBy('nama')->get();
+        $rooms  = Room::orderBy('name')->get()->groupBy('unit_id');
         $kontak = config('rohaniawan.kontak', []);
 
         // Jadwal dari database
@@ -45,7 +48,7 @@ class BimbinganRohaniController extends Controller
         // Ambil daftar agama unik dari database (yang punya jadwal aktif)
         $agamaList = $jadwalDb->pluck('agama')->unique()->sort()->values()->all();
 
-        return view('bimbingan_rohani.create', compact('units', 'kontak', 'jadwalPerAgama', 'agamaList'));
+        return view('bimbingan_rohani.create', compact('units', 'rooms', 'kontak', 'jadwalPerAgama', 'agamaList'));
     }
 
     public function store(Request $request)
@@ -54,6 +57,10 @@ class BimbinganRohaniController extends Controller
             'nama_pasien'          => 'required|string|max:255',
             'tgl_lahir'            => 'nullable|date',
             'unit_id'              => 'required|exists:units,id',
+            'room_id'              => [
+                'required',
+                Rule::exists('rooms', 'id')->where(fn ($q) => $q->where('unit_id', $request->input('unit_id'))),
+            ],
             'agama'                => 'required|in:Islam,Kristen,Katolik,Hindu,Buddha,Khonghucu,Lainnya',
             'nama_pemohon'         => 'nullable|string|max:255',
             'hubungan_pasien'      => 'nullable|in:Diri Sendiri,Suami/Istri,Anak,Orang Tua,Saudara,Lainnya',
@@ -64,7 +71,9 @@ class BimbinganRohaniController extends Controller
             'jadwal_hari'          => 'nullable|integer|between:1,7',
         ], [
             'nama_pasien.required'   => 'Nama pasien wajib diisi.',
-            'unit_id.required'       => 'Ruangan wajib dipilih.',
+            'unit_id.required'       => 'Unit wajib dipilih.',
+            'room_id.required'       => 'Ruangan wajib dipilih.',
+            'room_id.exists'         => 'Ruangan tidak sesuai dengan unit yang dipilih.',
             'agama.required'         => 'Agama wajib dipilih.',
             'no_hp.required'         => 'Nomor telepon wajib diisi.',
             'jenis_layanan.required' => 'Pilih minimal satu jenis layanan.',
@@ -90,7 +99,7 @@ class BimbinganRohaniController extends Controller
             'kode_permohonan'      => $kode,
             'nama_pasien'          => $validated['nama_pasien'],
             'tgl_lahir'            => $validated['tgl_lahir'] ?? null,
-            'room_id'              => null,
+            'room_id'              => $validated['room_id'],
             'unit_id'              => $unit?->id,
             'agama'                => $validated['agama'],
             'nama_pemohon'         => $validated['nama_pemohon'] ?? null,
@@ -113,7 +122,7 @@ class BimbinganRohaniController extends Controller
 
     public function success($kode)
     {
-        $permohonan = BimbinganRohani::with('unit')
+        $permohonan = BimbinganRohani::with('unit', 'room')
             ->where('kode_permohonan', $kode)
             ->firstOrFail();
 

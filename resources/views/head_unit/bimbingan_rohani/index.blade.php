@@ -59,7 +59,7 @@
                     <p class="text-xs text-gray-600 truncate">{{ $p->nama_pasien }}</p>
                     <div class="flex flex-wrap items-center gap-2 mt-1.5">
                         <span class="text-[10px] inline-flex px-2 py-0.5 rounded-full {{ $p->status_badge['class'] }}">{{ $p->status_badge['label'] }}</span>
-                        <span class="text-[10px] text-gray-400">{{ $p->agama }} • {{ $p->unit->nama ?? '-' }}</span>
+                        <span class="text-[10px] text-gray-400">{{ $p->agama }} • {{ $p->unit->nama ?? '-' }}@if($p->room) ({{ $p->room->name }})@endif</span>
                     </div>
                     @if($p->jadwal_kunjungan)
                     <p class="text-[10px] text-gray-500 mt-1">Jadwal: {{ $p->jadwal_kunjungan->isoFormat('DD/MM/YYYY HH:mm') }} WIB</p>
@@ -113,7 +113,7 @@
                             <div class="text-[11px] text-gray-400">{{ $p->no_hp }}</div>
                         </td>
                         <td class="px-4 py-2.5 text-gray-600">{{ $p->agama }}</td>
-                        <td class="px-4 py-2.5 text-gray-600">{{ $p->unit->nama ?? '-' }}</td>
+                        <td class="px-4 py-2.5 text-gray-600">{{ $p->unit->nama ?? '-' }}@if($p->room) <span class="text-[11px] text-gray-400">({{ $p->room->name }})</span>@endif</td>
                         <td class="px-4 py-2.5 text-gray-600">{{ $p->asal_rohaniawan }}</td>
                         <td class="px-4 py-2.5 text-gray-600 text-[11px]">
                             @if($p->jadwal_kunjungan)
