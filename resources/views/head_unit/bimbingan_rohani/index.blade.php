@@ -29,18 +29,33 @@
     </div>
 
     {{-- Filter --}}
-    <div class="mb-4">
-        <form method="GET" class="flex flex-wrap gap-2">
+    <div class="mb-4 flex flex-wrap items-end gap-2 justify-between">
+        <form method="GET" class="flex flex-wrap items-end gap-2">
             <select name="status" onchange="this.form.submit()" class="bg-white border border-gray-200 text-xs rounded-xl px-3 py-2 focus:ring-emerald-500 focus:border-emerald-500">
                 <option value="">Semua Status</option>
                 @foreach(['Pending', 'Diproses', 'Selesai', 'Dibatalkan'] as $s)
                 <option value="{{ $s }}" {{ request('status') === $s ? 'selected' : '' }}>{{ $s }}</option>
                 @endforeach
             </select>
-            @if(request()->filled('status'))
+            <div>
+                <label class="block text-[10px] text-gray-400 mb-0.5">Dari Tanggal</label>
+                <input type="date" name="date_from" value="{{ request('date_from') }}" onchange="this.form.submit()"
+                    class="bg-white border border-gray-200 text-xs rounded-xl px-3 py-2 focus:ring-emerald-500 focus:border-emerald-500">
+            </div>
+            <div>
+                <label class="block text-[10px] text-gray-400 mb-0.5">Sampai Tanggal</label>
+                <input type="date" name="date_to" value="{{ request('date_to') }}" onchange="this.form.submit()"
+                    class="bg-white border border-gray-200 text-xs rounded-xl px-3 py-2 focus:ring-emerald-500 focus:border-emerald-500">
+            </div>
+            <button type="submit" class="bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs rounded-xl px-3 py-2 hover:bg-emerald-100">Filter</button>
+            @if(request()->filled('status') || request()->filled('date_from') || request()->filled('date_to'))
             <a href="{{ route('head-unit.bimbingan-rohani.index') }}" class="bg-white border border-gray-200 text-xs rounded-xl px-3 py-2 text-gray-500 hover:text-gray-700">Reset</a>
             @endif
         </form>
+        <a href="{{ route('head-unit.bimbingan-rohani.pdf', request()->query()) }}"
+            class="inline-flex items-center gap-2 bg-gradient-to-br from-emerald-500 to-emerald-700 hover:from-emerald-600 hover:to-emerald-800 text-white text-xs font-semibold rounded-xl px-4 py-2 shadow-sm">
+            <i class="fa-solid fa-file-pdf"></i> Download PDF
+        </a>
     </div>
 
     {{-- Mobile List --}}

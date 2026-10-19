@@ -158,6 +158,7 @@ Route::middleware('auth')->group(function () {
 
         // Bimbingan Rohani
         Route::get('bimbingan-rohani', [App\Http\Controllers\Admin\BimbinganRohaniController::class, 'index'])->name('bimbingan-rohani.index');
+        Route::get('bimbingan-rohani/pdf', [App\Http\Controllers\Admin\BimbinganRohaniController::class, 'exportPdf'])->name('bimbingan-rohani.pdf');
         Route::post('bimbingan-rohani/{bimbinganRohani}/status', [App\Http\Controllers\Admin\BimbinganRohaniController::class, 'updateStatus'])->name('bimbingan-rohani.status');
         Route::post('bimbingan-rohani/{bimbinganRohani}/jadwal', [App\Http\Controllers\Admin\BimbinganRohaniController::class, 'updateJadwal'])->name('bimbingan-rohani.jadwal');
 
@@ -224,6 +225,7 @@ Route::middleware('auth')->group(function () {
 
         // Bimbingan Rohani (unit terkait)
         Route::get('bimbingan-rohani', [App\Http\Controllers\HeadUnit\BimbinganRohaniController::class, 'index'])->name('bimbingan-rohani.index');
+        Route::get('bimbingan-rohani/pdf', [App\Http\Controllers\HeadUnit\BimbinganRohaniController::class, 'exportPdf'])->name('bimbingan-rohani.pdf');
         Route::post('bimbingan-rohani/{bimbinganRohani}/status', [App\Http\Controllers\HeadUnit\BimbinganRohaniController::class, 'updateStatus'])->name('bimbingan-rohani.status');
     });
 
