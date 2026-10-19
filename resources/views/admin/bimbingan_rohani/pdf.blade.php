@@ -13,21 +13,12 @@
             color: #1e293b;
         }
 
-        /* ── Kop ── */
-        .kop {
-            border-bottom: 3px solid #059669;
-            padding-bottom: 10px;
-            margin-bottom: 14px;
-        }
-        .kop-row { display: table; width: 100%; }
-        .kop-logo { display: table-cell; width: 64px; vertical-align: middle; }
-        .kop-logo img { width: 56px; height: 56px; }
-        .kop-text { display: table-cell; vertical-align: middle; }
-        .kop-text .rs { font-size: 16px; font-weight: 900; letter-spacing: .5px; color: #065f46; }
-        .kop-text .alamat { font-size: 9px; color: #64748b; margin-top: 2px; }
+        /* ── Judul ── */
         .judul {
             text-align: center;
-            margin-top: 14px;
+            margin-bottom: 14px;
+            border-bottom: 2px solid #059669;
+            padding-bottom: 8px;
         }
         .judul h2 {
             margin: 0;
@@ -42,23 +33,6 @@
             font-size: 10px;
             color: #475569;
         }
-
-        /* ── Ringkasan ── */
-        .ringkasan { display: table; width: 100%; margin: 12px 0 14px; border-collapse: separate; border-spacing: 6px 0; }
-        .ringkasan .item {
-            display: table-cell;
-            width: 20%;
-            background: #f0fdf4;
-            border: 1px solid #bbf7d0;
-            border-radius: 6px;
-            padding: 7px 8px;
-            text-align: center;
-        }
-        .ringkasan .item.total { background: #059669; border-color: #059669; }
-        .ringkasan .num { font-size: 15px; font-weight: 900; color: #065f46; }
-        .ringkasan .item.total .num { color: #ffffff; }
-        .ringkasan .lbl { font-size: 8px; text-transform: uppercase; letter-spacing: .5px; color: #64748b; margin-top: 1px; }
-        .ringkasan .item.total .lbl { color: #d1fae5; }
 
         /* ── Tabel ── */
         table.data { width: 100%; border-collapse: collapse; }
@@ -101,47 +75,12 @@
 </head>
 <body>
 
-    {{-- Kop laporan --}}
-    <div class="kop">
-        <div class="kop-row">
-            <div class="kop-logo">
-                <img src="{{ public_path('assets/images/halomanaplogo.png') }}" alt="Logo">
-            </div>
-            <div class="kop-text">
-                <div class="rs">RSUD H. ABDUL MANAP KOTA JAMBI</div>
-                <div class="alamat">Jalan Jenderal Sudirman No. 1, Kota Jambi — Layanan Bimbingan Rohani</div>
-            </div>
-        </div>
-        <div class="judul">
-            <h2>Laporan Permohonan Bimbingan Rohani</h2>
-            <div class="periode">
-                Periode: {{ $periode }}
-                @isset($unitNama) &nbsp;•&nbsp; Unit: {{ $unitNama }} @endisset
-            </div>
-        </div>
-    </div>
-
-    {{-- Ringkasan --}}
-    <div class="ringkasan">
-        <div class="item total">
-            <div class="num">{{ $ringkasan['total'] }}</div>
-            <div class="lbl">Total</div>
-        </div>
-        <div class="item">
-            <div class="num">{{ $ringkasan['Pending'] }}</div>
-            <div class="lbl">Menunggu</div>
-        </div>
-        <div class="item">
-            <div class="num">{{ $ringkasan['Diproses'] }}</div>
-            <div class="lbl">Diproses</div>
-        </div>
-        <div class="item">
-            <div class="num">{{ $ringkasan['Selesai'] }}</div>
-            <div class="lbl">Selesai</div>
-        </div>
-        <div class="item">
-            <div class="num">{{ $ringkasan['Dibatalkan'] }}</div>
-            <div class="lbl">Dibatalkan</div>
+    {{-- Judul laporan --}}
+    <div class="judul">
+        <h2>Laporan Permohonan Bimbingan Rohani</h2>
+        <div class="periode">
+            Periode: {{ $periode }}
+            @isset($unitNama) &nbsp;•&nbsp; Unit: {{ $unitNama }} @endisset
         </div>
     </div>
 
