@@ -121,14 +121,14 @@
                                 <p class="text-xs text-gray-500">Sampaikan penghargaan</p>
                             </div>
                         </a>
-                        <a href="https://simanap.rsudkotajambi.id/" target="_blank"
+                        <a href="https://rsudham.jambikota.go.id/" target="_blank"
                             class="group bg-white/80 backdrop-blur-xl p-8 rounded-2xl shadow-sm border border-white/30 flex flex-col items-center text-center gap-3 hover:shadow-lg hover:-translate-y-1 transition-all active:scale-[0.98]" style="background: linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.5) 100%);">
                             <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-400 to-orange-600 text-white flex items-center justify-center text-3xl shadow-md shadow-orange-200/50">
                                 <i class="fa-solid fa-circle-info"></i>
                             </div>
                             <div>
                                 <h3 class="font-bold text-gray-800 mb-1 font-heading">Informasi</h3>
-                                <p class="text-xs text-gray-500">Permintaan informasi</p>
+                                <p class="text-xs text-gray-500">Website resmi RSUD</p>
                             </div>
                         </a>
                         <a href="{{ route('bimbingan-rohani.create') }}"
@@ -291,7 +291,7 @@
                         <p class="text-[11px] text-gray-400 mt-auto">Sampaikan apresiasi</p>
                     </a>
 
-                    <a href="https://simanap.rsudkotajambi.id/" target="_blank"
+                    <a href="https://rsudham.jambikota.go.id/" target="_blank"
                         class="bg-white/80 backdrop-blur-xl rounded-2xl shadow-sm border border-white/30 flex flex-col items-center p-4 active:scale-[0.97] transition-transform"
                         style="background: linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.5) 100%); height:175px">
                         <div class="flex flex-col items-center justify-center flex-1">
@@ -300,7 +300,7 @@
                             </span>
                             <h3 class="font-bold text-gray-800 text-base mt-3 font-heading">Informasi</h3>
                         </div>
-                        <p class="text-[11px] text-gray-400 mt-auto">Permintaan informasi</p>
+                        <p class="text-[11px] text-gray-400 mt-auto">Website resmi RSUD</p>
                     </a>
 
                     <a href="{{ route('bimbingan-rohani.create') }}"
