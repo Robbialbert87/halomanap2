@@ -154,7 +154,7 @@
 
         {{-- TOMBOL CTA --}}
         <div class="bg-white/80 backdrop-blur-xl rounded-2xl p-5 lg:p-6 shadow-sm border border-white/30 text-center" style="background: linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.5) 100%);">
-            <a href="https://share.google/ZptUmgaffxjAfvxyT" target="_blank" rel="noopener noreferrer"
+            <a href="https://www.google.com/search?q=rsud+h.+abdul+manap+jambi+ulasan" target="_blank" rel="noopener noreferrer"
                 class="inline-flex items-center justify-center gap-2 w-full lg:w-auto bg-gradient-to-br from-amber-400 to-amber-600 hover:from-amber-500 hover:to-amber-700 text-white font-bold px-6 lg:px-10 py-4 rounded-2xl transition-all shadow-lg shadow-amber-200/50 hover:shadow-xl active:scale-[0.98]">
                 <i class="fa-solid fa-star"></i> Klik di Sini untuk Memberikan Ulasan Sekarang
             </a>
