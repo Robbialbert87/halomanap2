@@ -141,7 +141,7 @@
                                 <p class="text-xs text-gray-500">Ajukan layanan doa</p>
                             </div>
                         </a>
-                        <a href="#"
+                        <a href="{{ route('google-review') }}"
                             class="group bg-white/80 backdrop-blur-xl p-8 rounded-2xl shadow-sm border border-white/30 flex flex-col items-center text-center gap-3 hover:shadow-lg hover:-translate-y-1 transition-all active:scale-[0.98]" style="background: linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.5) 100%);" title="Google Review">
                             <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 text-white flex items-center justify-center text-3xl shadow-md shadow-amber-200/50">
                                 <i class="fa-brands fa-google"></i>
@@ -315,7 +315,7 @@
                         <p class="text-[11px] text-gray-400 mt-auto">Ajukan layanan doa</p>
                     </a>
 
-                    <a href="#"
+                    <a href="{{ route('google-review') }}"
                         class="bg-white/80 backdrop-blur-xl rounded-2xl shadow-sm border border-white/30 flex flex-col items-center p-4 active:scale-[0.97] transition-transform"
                         style="background: linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.5) 100%); height:175px" title="Google Review">
                         <div class="flex flex-col items-center justify-center flex-1">

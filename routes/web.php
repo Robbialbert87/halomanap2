@@ -33,6 +33,9 @@ Route::get('/bimbingan-rohani', [App\Http\Controllers\BimbinganRohaniController:
 Route::post('/bimbingan-rohani', [App\Http\Controllers\BimbinganRohaniController::class, 'store'])->name('bimbingan-rohani.store');
 Route::get('/bimbingan-rohani/sukses/{kode}', [App\Http\Controllers\BimbinganRohaniController::class, 'success'])->name('bimbingan-rohani.sukses');
 
+// ── GOOGLE REVIEW (public) ────────────────────────────────────────────────────
+Route::get('/google-review', fn () => view('google_review'))->name('google-review');
+
 // ── PROTECTED (auth required) ─────────────────────────────────────────────────
 Route::middleware('auth')->group(function () {
 
