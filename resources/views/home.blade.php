@@ -90,7 +90,7 @@
             <!-- CARDS (PayApp glossy) -->
             <section class="pb-16">
                 <div class="max-w-7xl mx-auto px-6">
-                    <div class="grid grid-cols-4 gap-6">
+                    <div class="grid grid-cols-3 gap-6">
                         <a href="/pengaduan/buat?type=Pengaduan"
                             class="group bg-white/80 backdrop-blur-xl p-8 rounded-2xl shadow-sm border border-white/30 flex flex-col items-center text-center gap-3 hover:shadow-lg hover:-translate-y-1 transition-all active:scale-[0.98]" style="background: linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.5) 100%);">
                             <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-red-400 to-red-600 text-white flex items-center justify-center text-3xl shadow-md shadow-red-200/50">
@@ -131,41 +131,26 @@
                                 <p class="text-xs text-gray-500">Permintaan informasi</p>
                             </div>
                         </a>
-                    </div>
-                </div>
-            </section>
-
-            {{-- Banner Bimbingan Rohani Desktop --}}
-            <section class="pb-16">
-                <div class="max-w-7xl mx-auto px-6">
-                    <div class="bg-white/80 backdrop-blur-xl rounded-2xl p-6 lg:p-8 shadow-sm border border-white/30" style="background: linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.5) 100%);">
-                        <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-                            <div class="flex-1">
-                                <h2 class="text-2xl font-bold text-gray-800 font-heading mb-2">LAYANAN KHUSUS PENDAMPINGAN BATIN & DOA</h2>
-                                <p class="text-base text-emerald-700 font-semibold mb-3">Layanan Bimbingan Rohani: Kami Siap Membantu Anda Merasa Lebih Tenang</p>
-                                <p class="text-sm text-gray-500 leading-relaxed mb-4 max-w-3xl">
-                                    Layanan bimbingan rohani yang inklusif, sukarela, dan menghormati keyakinan pasien maupun keluarga.
-                                </p>
-                                <div class="flex flex-wrap gap-3 mb-4">
-                                    <div class="bg-emerald-50/70 rounded-xl px-3.5 py-2.5 border border-emerald-100 text-[11px] text-gray-700 flex items-center gap-2"><i class="fa-solid fa-check-circle text-emerald-500"></i> <span><strong>Untuk Siapa Saja</strong> — Pasien rawat inap & keluarga, tanpa biaya tambahan.</span></div>
-                                    <div class="bg-blue-50/70 rounded-xl px-3.5 py-2.5 border border-blue-100 text-[11px] text-gray-700 flex items-center gap-2"><i class="fa-solid fa-check-circle text-emerald-500"></i> <span><strong>Lintas Agama</strong> — Islam, Kristen Protestan, Katolik, Hindu, Buddha.</span></div>
-                                    <div class="bg-violet-50/70 rounded-xl px-3.5 py-2.5 border border-violet-100 text-[11px] text-gray-700 flex items-center gap-2"><i class="fa-solid fa-check-circle text-emerald-500"></i> <span><strong>Privasi Terjaga</strong> — Etis, penuh empati & rahasia.</span></div>
-                                </div>
-                                <p class="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2.5">Ketersediaan Pembimbing Rohani Resmi</p>
-                                <div class="flex flex-wrap gap-2">
-                                    @foreach(['Islam', 'Kristen Protestan', 'Katolik', 'Hindu', 'Buddha'] as $agamaChip)
-                                    <span class="inline-flex items-center gap-1.5 bg-white/80 border border-emerald-100 text-emerald-700 text-[11px] font-semibold px-3 py-1.5 rounded-full shadow-sm">
-                                        <i class="fa-solid fa-circle-check text-emerald-500 text-[10px]"></i> {{ $agamaChip }}
-                                    </span>
-                                    @endforeach
-                                </div>
+                        <a href="{{ route('bimbingan-rohani.create') }}"
+                            class="group bg-white/80 backdrop-blur-xl p-8 rounded-2xl shadow-sm border border-white/30 flex flex-col items-center text-center gap-3 hover:shadow-lg hover:-translate-y-1 transition-all active:scale-[0.98]" style="background: linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.5) 100%);">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-400 to-emerald-600 text-white flex items-center justify-center text-3xl shadow-md shadow-emerald-200/50">
+                                <i class="fa-solid fa-hands-praying"></i>
                             </div>
-                            <div class="flex-shrink-0">
-                                <a href="{{ route('bimbingan-rohani.create') }}" class="inline-flex items-center justify-center bg-gradient-to-br from-emerald-500 to-emerald-700 hover:from-emerald-600 hover:to-emerald-800 text-white font-bold px-8 py-4 rounded-2xl transition-all shadow-lg shadow-emerald-200/50 hover:shadow-xl active:scale-[0.98]">
-                                    <i class="fa-solid fa-hands-praying mr-2"></i> Ajukan Permintaan Bimbingan Rohani
-                                </a>
+                            <div>
+                                <h3 class="font-bold text-gray-800 mb-1 font-heading">Bimbingan Rohani</h3>
+                                <p class="text-xs text-gray-500">Ajukan layanan doa</p>
                             </div>
-                        </div>
+                        </a>
+                        <a href="#"
+                            class="group bg-white/80 backdrop-blur-xl p-8 rounded-2xl shadow-sm border border-white/30 flex flex-col items-center text-center gap-3 hover:shadow-lg hover:-translate-y-1 transition-all active:scale-[0.98]" style="background: linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.5) 100%);" title="Google Review">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 text-white flex items-center justify-center text-3xl shadow-md shadow-amber-200/50">
+                                <i class="fa-brands fa-google"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-800 mb-1 font-heading">Google Review</h3>
+                                <p class="text-xs text-gray-500">Beri ulasan di Google</p>
+                            </div>
+                        </a>
                     </div>
                 </div>
             </section>
@@ -317,6 +302,30 @@
                         </div>
                         <p class="text-[11px] text-gray-400 mt-auto">Permintaan informasi</p>
                     </a>
+
+                    <a href="{{ route('bimbingan-rohani.create') }}"
+                        class="bg-white/80 backdrop-blur-xl rounded-2xl shadow-sm border border-white/30 flex flex-col items-center p-4 active:scale-[0.97] transition-transform"
+                        style="background: linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.5) 100%); height:175px">
+                        <div class="flex flex-col items-center justify-center flex-1">
+                            <span class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-md shadow-emerald-200/50">
+                                <i class="fa-solid fa-hands-praying text-white text-2xl"></i>
+                            </span>
+                            <h3 class="font-bold text-gray-800 text-base mt-3 font-heading">Bimbingan Rohani</h3>
+                        </div>
+                        <p class="text-[11px] text-gray-400 mt-auto">Ajukan layanan doa</p>
+                    </a>
+
+                    <a href="#"
+                        class="bg-white/80 backdrop-blur-xl rounded-2xl shadow-sm border border-white/30 flex flex-col items-center p-4 active:scale-[0.97] transition-transform"
+                        style="background: linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.5) 100%); height:175px" title="Google Review">
+                        <div class="flex flex-col items-center justify-center flex-1">
+                            <span class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-md shadow-amber-200/50">
+                                <i class="fa-brands fa-google text-white text-2xl"></i>
+                            </span>
+                            <h3 class="font-bold text-gray-800 text-base mt-3 font-heading">Google Review</h3>
+                        </div>
+                        <p class="text-[11px] text-gray-400 mt-auto">Beri ulasan di Google</p>
+                    </a>
                 </div>
 
                 <!-- Cek Status Card ala PayApp Search -->
@@ -341,38 +350,6 @@
                             </button>
                         </div>
                     </form>
-                </div>
-
-                {{-- Banner Bimbingan Rohani Mobile --}}
-                <div class="anim-fade bg-white/80 backdrop-blur-xl rounded-2xl shadow-sm border border-white/30 p-5 mb-5" style="animation-delay:0.25s;background: linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.5) 100%);">
-                    <div class="flex items-start gap-3 mb-4">
-                        <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-md shadow-emerald-200/50 flex-shrink-0">
-                            <i class="fa-solid fa-hands-praying text-white text-lg"></i>
-                        </span>
-                        <div>
-                            <h3 class="font-bold text-gray-800 text-sm font-heading">LAYANAN KHUSUS PENDAMPINGAN BATIN & DOA</h3>
-                            <p class="text-[11px] text-emerald-700 font-semibold">Layanan Bimbingan Rohani: Kami Siap Membantu Anda Merasa Lebih Tenang</p>
-                        </div>
-                    </div>
-                    <p class="text-[11px] text-gray-500 leading-relaxed mb-3">
-                        Layanan bimbingan rohani yang inklusif, sukarela, dan menghormati keyakinan pasien maupun keluarga.
-                    </p>
-                    <ul class="space-y-1.5 mb-4">
-                        <li class="text-[11px] text-gray-600 flex items-center gap-2"><i class="fa-solid fa-check-circle text-emerald-500"></i> <span><strong>Untuk Siapa Saja</strong> — Pasien rawat inap & keluarga, tanpa biaya tambahan.</span></li>
-                        <li class="text-[11px] text-gray-600 flex items-center gap-2"><i class="fa-solid fa-check-circle text-emerald-500"></i> <span><strong>Lintas Agama</strong> — Islam, Kristen Protestan, Katolik, Hindu, Buddha.</span></li>
-                        <li class="text-[11px] text-gray-600 flex items-center gap-2"><i class="fa-solid fa-check-circle text-emerald-500"></i> <span><strong>Privasi Terjaga</strong> — Etis, penuh empati & rahasia.</span></li>
-                    </ul>
-                    <p class="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2.5">Ketersediaan Pembimbing Rohani Resmi</p>
-                    <div class="flex flex-wrap gap-2 mb-4">
-                        @foreach(['Islam', 'Kristen Protestan', 'Katolik', 'Hindu', 'Buddha'] as $agamaChip)
-                        <span class="inline-flex items-center gap-1.5 bg-white/80 border border-emerald-100 text-emerald-700 text-[10px] font-semibold px-2.5 py-1 rounded-full shadow-sm">
-                            <i class="fa-solid fa-circle-check text-emerald-500 text-[9px]"></i> {{ $agamaChip }}
-                        </span>
-                        @endforeach
-                    </div>
-                    <a href="{{ route('bimbingan-rohani.create') }}" class="w-full bg-gradient-to-br from-emerald-500 to-emerald-700 text-white font-semibold rounded-xl px-5 py-3.5 text-sm shadow-sm shadow-emerald-200/50 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-hands-praying"></i> Ajukan Permintaan Bimbingan Rohani
-                    </a>
                 </div>
 
                 {{-- Mobile Footer --}}
