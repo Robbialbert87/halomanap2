@@ -78,9 +78,31 @@
                 <div class="flex items-start gap-3 bg-white/70 rounded-xl p-4 border border-gray-100">
                     <span class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 text-white flex items-center justify-center text-sm font-bold flex-shrink-0 shadow-sm">1</span>
                     <div class="flex-1">
-                        <p class="text-sm font-bold text-gray-800">Pilih Rating Bintang</p>
+                        <p class="text-sm font-bold text-gray-800">Buka Halaman</p>
                         <p class="text-xs text-gray-500 leading-relaxed mt-0.5">
-                            Berikan penilaian 1 sampai 5 bintang sesuai dengan tingkat kepuasan pelayanan kami.
+                            Klik tombol di bawah ini untuk langsung menuju halaman ulasan kami.
+                        </p>
+                    </div>
+                </div>
+
+                {{-- Step 2 --}}
+                <div class="flex items-start gap-3 bg-white/70 rounded-xl p-4 border border-gray-100">
+                    <span class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 text-white flex items-center justify-center text-sm font-bold flex-shrink-0 shadow-sm">2</span>
+                    <div class="flex-1">
+                        <p class="text-sm font-bold text-gray-800">Pilih Ulasan / Tulis Ulasan</p>
+                        <p class="text-xs text-gray-500 leading-relaxed mt-0.5">
+                            Pilih opsi untuk menulis ulasan pada halaman yang terbuka.
+                        </p>
+                    </div>
+                </div>
+
+                {{-- Step 3 --}}
+                <div class="flex items-start gap-3 bg-white/70 rounded-xl p-4 border border-gray-100">
+                    <span class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 text-white flex items-center justify-center text-sm font-bold flex-shrink-0 shadow-sm">3</span>
+                    <div class="flex-1">
+                        <p class="text-sm font-bold text-gray-800">Beri Jumlah Bintang (Rating)</p>
+                        <p class="text-xs text-gray-500 leading-relaxed mt-0.5">
+                            Ketuk jumlah bintang (1 sampai 5) sesuai dengan tingkat kepuasan Anda terhadap pelayanan kami.
                         </p>
                         <div class="flex items-center gap-1 mt-2 text-amber-400 text-sm">
                             <i class="fa-solid fa-star"></i>
@@ -93,25 +115,37 @@
                     </div>
                 </div>
 
-                {{-- Step 2 --}}
+                {{-- Step 4 --}}
                 <div class="flex items-start gap-3 bg-white/70 rounded-xl p-4 border border-gray-100">
-                    <span class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 text-white flex items-center justify-center text-sm font-bold flex-shrink-0 shadow-sm">2</span>
+                    <span class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 text-white flex items-center justify-center text-sm font-bold flex-shrink-0 shadow-sm">4</span>
                     <div class="flex-1">
                         <p class="text-sm font-bold text-gray-800">Tuliskan Pengalaman Anda</p>
                         <p class="text-xs text-gray-500 leading-relaxed mt-0.5">
-                            Ceritakan pengalaman Anda selama berkunjung, seperti keramahan petugas, kebersihan fasilitas,
-                            atau kecepatan pelayanan.
+                            Pada kolom "Berikan pengalaman Anda", ketik ulasan atau pesan dan kesan Anda selama
+                            berobat/berkunjung ke RSUD H. Abdul Manap Jambi (misalnya terkait pelayanan, kebersihan,
+                            atau keramahan petugas).
                         </p>
                     </div>
                 </div>
 
-                {{-- Step 3 --}}
+                {{-- Step 5 --}}
                 <div class="flex items-start gap-3 bg-white/70 rounded-xl p-4 border border-gray-100">
-                    <span class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 text-white flex items-center justify-center text-sm font-bold flex-shrink-0 shadow-sm">3</span>
+                    <span class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 text-white flex items-center justify-center text-sm font-bold flex-shrink-0 shadow-sm">5</span>
+                    <div class="flex-1">
+                        <p class="text-sm font-bold text-gray-800">Tambahkan Foto (Opsional)</p>
+                        <p class="text-xs text-gray-500 leading-relaxed mt-0.5">
+                            Jika ingin, Anda juga bisa mengetuk fitur tambah foto untuk menyertakan gambar pendukung.
+                        </p>
+                    </div>
+                </div>
+
+                {{-- Step 6 --}}
+                <div class="flex items-start gap-3 bg-white/70 rounded-xl p-4 border border-gray-100">
+                    <span class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 text-white flex items-center justify-center text-sm font-bold flex-shrink-0 shadow-sm">6</span>
                     <div class="flex-1">
                         <p class="text-sm font-bold text-gray-800">Kirim Ulasan</p>
                         <p class="text-xs text-gray-500 leading-relaxed mt-0.5">
-                            Klik tombol "Kirim" atau "Posting" setelah selesai menulis.
+                            Terakhir, ketuk tombol "Posting" di bagian sudut untuk mengirim ulasan Anda.
                         </p>
                     </div>
                 </div>
@@ -127,8 +161,8 @@
 
             <p class="text-[11px] lg:text-xs text-gray-400 leading-relaxed mt-4">
                 <i class="fa-solid fa-circle-info text-amber-500 mr-1"></i>
-                <span class="font-semibold text-gray-500">Catatan:</span> Anda mungkin akan diminta masuk (sign-in) menggunakan
-                akun Google Anda jika belum login di perangkat yang digunakan.
+                <span class="font-semibold text-gray-500">Catatan:</span> Anda mungkin akan diminta masuk (sign-in) terlebih dahulu
+                menggunakan akun Google Anda jika belum login di perangkat HP Anda.
             </p>
         </div>
 
