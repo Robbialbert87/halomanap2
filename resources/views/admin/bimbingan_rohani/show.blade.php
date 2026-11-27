@@ -66,7 +66,7 @@
         </div>
 
         <div class="space-y-6">
-            @if($bimbinganRohani->status === 'Pending')
+            @if($bimbinganRohani->status === 'Pending' && (auth()->user()?->hasRole('Admin Rohani') || auth()->user()?->hasRole('Super Admin')))
             <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 space-y-3">
                 <h2 class="font-semibold text-gray-700 mb-2">Verifikasi</h2>
                 <form method="POST" action="{{ route('admin.bimbingan-rohani.verify', $bimbinganRohani) }}">

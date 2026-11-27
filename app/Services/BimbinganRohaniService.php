@@ -121,27 +121,49 @@ class BimbinganRohaniService
             : 'On-Call (menunggu konfirmasi petugas)';
         $layanan = is_array($item->jenis_layanan) ? implode(', ', $item->jenis_layanan) : '-';
 
-        // 1) Notifikasi ke rohaniawan (hanya bila rohaniawan internal RS)
-        if ($item->asal_rohaniawan === 'Internal RS') {
-            $kontak = config("rohaniawan.kontak.{$item->agama}");
-            if ($kontak && ! empty($kontak['telepon'])) {
-                $pesanRohaniawan = implode("\n", [
-                    "*PERMOHONAN BIMBINGAN ROHANI BARU*",
-                    "─────────────────────",
-                    "🕌 *Agama:* {$item->agama}",
-                    "🧑 *Pasien:* {$item->nama_pasien}",
-                    "🏥 *Ruangan:* {$lokasi}",
-                    "📋 *Kode:* {$item->kode_permohonan}",
-                    "🙏 *Jenis Layanan:* {$layanan}",
-                    "🗓️ *Jadwal:* {$jadwal}",
-                    "📞 *Kontak Pemohon:* {$item->no_hp}",
-                    "─────────────────────",
-                    "_RSUD H. Abdul Manap Kota Jambi_",
-                ]);
-                SendWhatsAppNotification::dispatchSync($kontak['telepon'], $pesanRohaniawan);
+        // 1) Notifikasi ke Admin Rohani (user dengan role "Admin Rohani")
+        $adminRohaniUsers = User::query()
+            ->where('status', 'active')
+            ->role('Admin Rohani')
+            ->get();
+
+        $pesanAdminRohani = implode("\n", [
+            "*PERMOHONAN BIMBINGAN ROHANI BARU (UNTUK VERIFIKASI)*",
+            "─────────────────────",
+            "🕌 *Agama:* {$item->agama}",
+            "🧑 *Pasien:* {$item->nama_pasien}",
+            "🏥 *Ruangan:* {$lokasi}",
+            "📋 *Kode:* {$item->kode_permohonan}",
+            "🙏 *Jenis Layanan:* {$layanan}",
+            "🗓️ *Jadwal:* {$jadwal}",
+            "📞 *Kontak Pemohon:* {$item->no_hp}",
+            "─────────────────────",
+            "_RSUD H. Abdul Manap Kota Jambi_",
+        ]);
+
+        foreach ($adminRohaniUsers as $adminRohani) {
+            // In-app notification (lonceng di panel Admin Rohani)
+            AppNotification::create([
+                'user_id' => $adminRohani->id,
+                'type'    => 'bimbingan_rohani_baru',
+                'title'   => 'Permohonan Bimbingan Rohani Baru (Verifikasi)',
+                'message' => "{$item->nama_pasien} memohon bimbingan rohani di ruangan {$lokasi} ({$item->kode_permohonan}).",
+                'data'    => [
+                    'bimbingan_kode' => $item->kode_permohonan,
+                    'unit_id'        => $item->unit_id,
+                    'url'            => route('admin.bimbingan-rohani.show', $item),
+                ],
+            ]);
+
+            if (empty($adminRohani->phone_number)) {
+                continue;
             }
+            SendWhatsAppNotification::dispatchSync($adminRohani->phone_number, $pesanAdminRohani);
         }
 
+        if ($adminRohaniUsers->isEmpty()) {
+            \Illuminate\Support\Facades\Log::info('Tidak ada user aktif dengan role Admin Rohani untuk notifikasi bimbingan ' . $item->kode_permohonan);
+        }
         // 2) Notifikasi ke Kepala Ruangan unit terkait
         foreach ($this->kepalaRuanganUntukUnit($item->unit_id) as $kepala) {
             // In-app notification (lonceng di panel Kepala Ruangan)

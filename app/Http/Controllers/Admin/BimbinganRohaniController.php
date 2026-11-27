@@ -123,8 +123,17 @@ class BimbinganRohaniController extends Controller
         return view('admin.bimbingan_rohani.show', compact('bimbinganRohani'));
     }
 
+    private function canVerify(): bool
+    {
+        $user = auth()->user();
+        return $user && ($user->hasRole('Admin Rohani') || $user->hasRole('Super Admin'));
+    }
+
     public function verify(Request $request, BimbinganRohani $bimbinganRohani)
     {
+        if (! $this->canVerify()) {
+            return back()->with('error', 'Anda tidak memiliki akses untuk memverifikasi permohonan bimbingan rohani.');
+        }
         if ($bimbinganRohani->status !== 'Pending') {
             return back()->with('error', 'Hanya permohonan dengan status Pending yang dapat diverifikasi.');
         }
@@ -144,6 +153,9 @@ class BimbinganRohaniController extends Controller
 
     public function reject(Request $request, BimbinganRohani $bimbinganRohani)
     {
+        if (! $this->canVerify()) {
+            return back()->with('error', 'Anda tidak memiliki akses untuk menolak permohonan bimbingan rohani.');
+        }
         $request->validate(['notes' => 'nullable|string']);
 
         if ($bimbinganRohani->status !== 'Pending') {
