@@ -18,7 +18,7 @@ class BimbinganRohaniController extends Controller
 
     public function create()
     {
-        $units  = Unit::orderBy('nama')->get();
+        $units  = Unit::where('bimbingan_rohani', true)->orderBy('nama')->get();
         $rooms  = Room::orderBy('name')->get()->groupBy('unit_id');
         $kontak = config('rohaniawan.kontak', []);
 
@@ -56,7 +56,7 @@ class BimbinganRohaniController extends Controller
         $validated = $request->validate([
             'nama_pasien'          => 'required|string|max:255',
             'tgl_lahir'            => 'nullable|date',
-            'unit_id'              => 'required|exists:units,id',
+            'unit_id'              => ['required', Rule::exists('units', 'id')->where(fn ($q) => $q->where('bimbingan_rohani', true))],
             'room_id'              => [
                 'required',
                 Rule::exists('rooms', 'id')->where(fn ($q) => $q->where('unit_id', $request->input('unit_id'))),

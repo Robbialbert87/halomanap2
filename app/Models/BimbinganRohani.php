@@ -41,6 +41,11 @@ class BimbinganRohani extends Model
         return $this->belongsTo(Unit::class);
     }
 
+    public function histories()
+    {
+        return $this->hasMany(BimbinganRohaniHistory::class)->orderBy('created_at', 'desc');
+    }
+
     /**
      * Label & kelas badge status untuk tampilan.
      */

@@ -68,6 +68,12 @@
                         <option value="inactive" {{ old('status', $unit->status) == 'inactive' ? 'selected' : '' }}>Nonaktif</option>
                     </select>
                 </div>
+                <div class="md:col-span-2">
+                    <label class="flex items-center gap-2 text-sm font-medium text-gray-700">
+                        <input type="checkbox" name="bimbingan_rohani" value="1" {{ old('bimbingan_rohani', $unit->bimbingan_rohani) ? 'checked' : '' }} class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                        Aktifkan unit ini untuk Bimbingan Rohani
+                    </label>
+                </div>
             </div>
 
             <div class="flex items-center gap-3 pt-6 border-t border-gray-100">

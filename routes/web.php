@@ -152,6 +152,7 @@ Route::middleware('auth')->group(function () {
         Route::post('dispositions', [App\Http\Controllers\Admin\DispositionController::class, 'store'])->name('dispositions.store');
 
         Route::resource('units',      App\Http\Controllers\Admin\UnitController::class);
+        Route::post('units/{unit}/toggle-bimbingan', [App\Http\Controllers\Admin\UnitController::class, 'toggleBimbingan'])->name('units.toggle-bimbingan');
         Route::resource('rooms',      App\Http\Controllers\Admin\RoomController::class);
         Route::resource('categories', App\Http\Controllers\Admin\CategoryController::class);
         Route::resource('unit-types', App\Http\Controllers\Admin\UnitTypeController::class);
@@ -160,10 +161,15 @@ Route::middleware('auth')->group(function () {
         Route::get('apresiasi', [App\Http\Controllers\Admin\ApresiasiController::class, 'index'])->name('apresiasi.index');
 
         // Bimbingan Rohani
+        Route::get('bimbingan-rohani/data-table', [App\Http\Controllers\Admin\BimbinganRohaniController::class, 'dataTable'])->name('bimbingan-rohani.data-table');
         Route::get('bimbingan-rohani', [App\Http\Controllers\Admin\BimbinganRohaniController::class, 'index'])->name('bimbingan-rohani.index');
         Route::get('bimbingan-rohani/pdf', [App\Http\Controllers\Admin\BimbinganRohaniController::class, 'exportPdf'])->name('bimbingan-rohani.pdf');
         Route::post('bimbingan-rohani/{bimbinganRohani}/status', [App\Http\Controllers\Admin\BimbinganRohaniController::class, 'updateStatus'])->name('bimbingan-rohani.status');
         Route::post('bimbingan-rohani/{bimbinganRohani}/jadwal', [App\Http\Controllers\Admin\BimbinganRohaniController::class, 'updateJadwal'])->name('bimbingan-rohani.jadwal');
+Route::get('bimbingan-rohani/{bimbinganRohani}', [App\Http\Controllers\Admin\BimbinganRohaniController::class, 'show'])->name('bimbingan-rohani.show');
+Route::post('bimbingan-rohani/{bimbinganRohani}/verify', [App\Http\Controllers\Admin\BimbinganRohaniController::class, 'verify'])->name('bimbingan-rohani.verify');
+Route::post('bimbingan-rohani/{bimbinganRohani}/reject', [App\Http\Controllers\Admin\BimbinganRohaniController::class, 'reject'])->name('bimbingan-rohani.reject');
+Route::delete('bimbingan-rohani/{bimbinganRohani}', [App\Http\Controllers\Admin\BimbinganRohaniController::class, 'destroy'])->name('bimbingan-rohani.destroy');
 
         // Jadwal Rohani
         Route::get('jadwal-rohani', [App\Http\Controllers\Admin\JadwalRohaniController::class, 'index'])->name('jadwal-rohani.index');

@@ -47,6 +47,8 @@ class UnitController extends Controller
             'status' => 'required|in:active,inactive',
         ]);
 
+        $validated['bimbingan_rohani'] = $request->boolean('bimbingan_rohani');
+
         Unit::create($validated);
         return redirect()->route('admin.units.index')->with('success', 'Master Unit berhasil ditambahkan.');
     }
@@ -68,8 +70,16 @@ class UnitController extends Controller
             'status' => 'required|in:active,inactive',
         ]);
 
+        $validated['bimbingan_rohani'] = $request->boolean('bimbingan_rohani');
+
         $unit->update($validated);
         return redirect()->route('admin.units.index')->with('success', 'Master Unit berhasil diperbarui.');
+    }
+
+    public function toggleBimbingan(Unit $unit)
+    {
+        $unit->update(['bimbingan_rohani' => !$unit->bimbingan_rohani]);
+        return back()->with('success', 'Status unit untuk bimbingan rohani berhasil diubah.');
     }
 
     public function destroy(Unit $unit)

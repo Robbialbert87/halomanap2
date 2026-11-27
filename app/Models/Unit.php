@@ -17,6 +17,11 @@ class Unit extends Model
         'nama',
         'jenis',
         'status',
+        'bimbingan_rohani',
+    ];
+
+    protected $casts = [
+        'bimbingan_rohani' => 'boolean',
     ];
 
     protected static function boot()

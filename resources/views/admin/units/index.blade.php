@@ -170,6 +170,12 @@
                 @else
                     <span class="inline-block px-1.5 py-0.5 text-[10px] font-semibold rounded-full bg-gray-100 text-gray-700">Nonaktif</span>
                 @endif
+                <form action="{{ route('admin.units.toggle-bimbingan', $unit->id) }}" method="POST" class="inline ml-1">
+                    @csrf
+                    <button type="submit" class="inline-block px-1.5 py-0.5 text-[10px] font-semibold rounded-full transition-colors {{ $unit->bimbingan_rohani ? 'bg-emerald-50 text-emerald-700' : 'bg-gray-100 text-gray-600' }}">
+                        BR: {{ $unit->bimbingan_rohani ? 'Aktif' : 'Nonaktif' }}
+                    </button>
+                </form>
             </div>
         </div>
     </div>
@@ -192,6 +198,7 @@
                 <th class="px-6 py-4">Nama Unit</th>
                 <th class="px-6 py-4 text-center">Jenis</th>
                 <th class="px-6 py-4 text-center">Status</th>
+                <th class="px-6 py-4 text-center">Bimbingan Rohani</th>
                 <th class="px-6 py-4 w-28 text-center">Aksi</th>
             </tr>
         </thead>
@@ -215,6 +222,15 @@
                         <span class="px-2.5 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">Nonaktif</span>
                     @endif
                 </td>
+                <td class="px-6 py-4 text-center">
+                    <form action="{{ route('admin.units.toggle-bimbingan', $unit->id) }}" method="POST" class="inline">
+                        @csrf
+                        <button type="submit" title="Toggle Bimbingan Rohani"
+                            class="px-2.5 py-1 inline-flex text-xs leading-5 font-semibold rounded-full transition-colors {{ $unit->bimbingan_rohani ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200' : 'bg-gray-100 text-gray-700 hover:bg-gray-200' }}">
+                            {{ $unit->bimbingan_rohani ? 'Aktif' : 'Nonaktif' }}
+                        </button>
+                    </form>
+                </td>
                 <td class="px-6 py-4">
                     <div class="flex items-center justify-center gap-1">
                         <a href="{{ route('admin.units.edit', $unit->id) }}"
@@ -234,7 +250,7 @@
             </tr>
             @empty
             <tr>
-                <td colspan="6" class="px-6 py-12 text-center">
+                <td colspan="7" class="px-6 py-12 text-center">
                     <div class="flex flex-col items-center gap-2 text-gray-400">
                         <i class="fa-regular fa-building text-3xl"></i>
                         <p>Belum ada data unit atau pencarian tidak ditemukan.</p>
