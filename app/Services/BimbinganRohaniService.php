@@ -164,6 +164,9 @@ class BimbinganRohaniService
         if ($adminRohaniUsers->isEmpty()) {
             \Illuminate\Support\Facades\Log::info('Tidak ada user aktif dengan role Admin Rohani untuk notifikasi bimbingan ' . $item->kode_permohonan);
         }
+        // Laporan ke Kasubag Umum & Kabag TU
+        $this->kirimLaporanKeBagianUmum($item);
+
         // 2) Notifikasi ke Kepala Ruangan unit terkait
         foreach ($this->kepalaRuanganUntukUnit($item->unit_id) as $kepala) {
             // In-app notification (lonceng di panel Kepala Ruangan)
@@ -260,5 +263,65 @@ class BimbinganRohaniService
         }
 
         return $count;
+    }
+    /**
+     * Kirim laporan permohonan ke Kasubag Umum, Humas & Rekam Medis serta Kabag TU.
+     */
+    public function kirimLaporanKeBagianUmum(BimbinganRohani $item): void
+    {
+        $ruangan = $item->unit->nama ?? '-';
+        $kamar   = $item->room->name ?? '-';
+        $lokasi  = $ruangan . ($kamar !== '-' && $kamar !== '' ? " ({$kamar})" : '');
+        $jadwal  = $item->jadwal_kunjungan
+            ? $item->jadwal_kunjungan->isoFormat('dddd, D MMMM YYYY') . ' pukul ' . $item->jadwal_kunjungan->format('H:i') . ' WIB'
+            : 'On-Call (menunggu konfirmasi petugas)';
+        $layanan = is_array($item->jenis_layanan) ? implode(', ', $item->jenis_layanan) : '-';
+
+        $penerima = User::query()
+            ->where('status', 'active')
+            ->whereHas('jabatan', function ($q) {
+                $q->whereIn('nama', [
+                    'Kasubag Umum, Humas dan Rekam Medis',
+                    'Kabag TU',
+                ]);
+            })
+            ->get();
+
+        $pesan = implode("\n", [
+            "*LAPORAN PERMOHONAN BIMBINGAN ROHANI*",
+            "─────────────────────",
+            "🕌 *Agama:* {$item->agama}",
+            "🧑 *Pasien:* {$item->nama_pasien}",
+            "🏥 *Ruangan:* {$lokasi}",
+            "📋 *Kode:* {$item->kode_permohonan}",
+            "🙏 *Jenis Layanan:* {$layanan}",
+            "🗓️ *Jadwal:* {$jadwal}",
+            "📞 *Kontak Pemohon:* {$item->no_hp}",
+            "─────────────────────",
+            "_RSUD H. Abdul Manap Kota Jambi_",
+        ]);
+
+        foreach ($penerima as $user) {
+            AppNotification::create([
+                'user_id' => $user->id,
+                'type'    => 'bimbingan_rohani_laporan',
+                'title'   => 'Laporan Permohonan Bimbingan Rohani',
+                'message' => "{$item->nama_pasien} memohon bimbingan rohani di ruangan {$lokasi} ({$item->kode_permohonan}).",
+                'data'    => [
+                    'bimbingan_kode' => $item->kode_permohonan,
+                    'unit_id'        => $item->unit_id,
+                    'url'            => route('admin.bimbingan-rohani.show', $item),
+                ],
+            ]);
+
+            if (empty($user->phone_number)) {
+                continue;
+            }
+            SendWhatsAppNotification::dispatchSync($user->phone_number, $pesan);
+        }
+
+        if ($penerima->isEmpty()) {
+            \Illuminate\Support\Facades\Log::info('Tidak ada user aktif dengan jabatan Kasubag Umum, Humas dan Rekam Medis / Kabag TU untuk laporan bimbingan ' . $item->kode_permohonan);
+        }
     }
 }
