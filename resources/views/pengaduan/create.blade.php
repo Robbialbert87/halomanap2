@@ -167,9 +167,9 @@
                     <div class="md:col-span-2">
                         <label class="block text-sm font-semibold text-gray-700 mb-1.5">6. Upload Bukti (Opsional)</label>
                         <div class="relative">
-                            <input type="file" name="attachment" id="attachment" accept="image/jpeg,image/png,image/webp,application/pdf" capture="environment" class="w-full text-sm text-gray-500 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-gradient-to-br file:from-blue-400 file:to-blue-600 file:text-white hover:file:from-blue-500 hover:file:to-blue-700 bg-white/70 border border-gray-200 rounded-xl cursor-pointer focus:outline-none p-2">
+                            <input type="file" name="attachment" id="attachment" accept="image/jpeg,image/png,image/webp,application/pdf" class="w-full text-sm text-gray-500 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-gradient-to-br file:from-blue-400 file:to-blue-600 file:text-white hover:file:from-blue-500 hover:file:to-blue-700 bg-white/70 border border-gray-200 rounded-xl cursor-pointer focus:outline-none p-2">
                         </div>
-                        <p class="mt-1.5 text-xs text-gray-400">Format: Gambar (JPG, PNG, WebP) dan PDF. Maksimal 20 MB. Foto dari kamera akan dikompres otomatis.</p>
+                        <p class="mt-1.5 text-xs text-gray-400">Format: JPG, PNG, WebP, atau PDF. Maksimal 20 MB. Format lain otomatis ditolak. Foto dari kamera akan dikompres otomatis.</p>
                         <div id="upload-status" class="mt-3 hidden">
                             <div id="upload-loading" class="hidden flex items-center gap-2 text-xs text-blue-600 bg-blue-50/80 rounded-xl px-4 py-3 border border-blue-200/50">
                                 <svg class="animate-spin h-4 w-4 text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -380,6 +380,15 @@
         const uploadError        = document.getElementById('upload-error');
         const uploadErrorMsg     = document.getElementById('upload-error-msg');
         const MAX_SIZE_BYTES     = 20 * 1024 * 1024;
+        const ALLOWED_MIME       = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
+        const ALLOWED_EXT        = ['jpg', 'jpeg', 'png', 'webp', 'pdf'];
+
+        function isAllowedFile(file) {
+            var ext = (file.name.split('.').pop() || '').toLowerCase();
+            if (ALLOWED_EXT.indexOf(ext) === -1) return false;
+            // Sebagian browser/OS tidak mengisi file.type; server tetap memvalidasi isi file.
+            return file.type === '' || ALLOWED_MIME.indexOf(file.type) !== -1;
+        }
 
         function formatBytes(bytes) {
             if (bytes < 1024) return bytes + ' B';
@@ -463,6 +472,14 @@
                 return;
             }
 
+            if (!isAllowedFile(file)) {
+                uploadLoading.classList.add('hidden');
+                uploadError.classList.remove('hidden');
+                uploadErrorMsg.textContent = 'Format file tidak didukung. Gunakan JPG, PNG, WebP, atau PDF.';
+                attachmentInput.value = '';
+                return;
+            }
+
             if (file.size > MAX_SIZE_BYTES) {
                 uploadLoading.classList.add('hidden');
                 uploadError.classList.remove('hidden');
@@ -514,6 +531,13 @@
         var form = attachmentInput.closest('form');
         form.addEventListener('submit', function(e) {
             var file = attachmentInput.files[0];
+            if (file && !isAllowedFile(file)) {
+                e.preventDefault();
+                uploadStatus.classList.remove('hidden');
+                uploadError.classList.remove('hidden');
+                uploadErrorMsg.textContent = 'Format file tidak didukung. Gunakan JPG, PNG, WebP, atau PDF.';
+                return false;
+            }
             if (file && file.size > MAX_SIZE_BYTES) {
                 e.preventDefault();
                 uploadError.classList.remove('hidden');

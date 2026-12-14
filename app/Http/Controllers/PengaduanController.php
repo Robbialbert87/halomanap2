@@ -38,8 +38,13 @@ class PengaduanController extends Controller
             'category_id' => 'required',
             'title' => 'required|string',
             'description' => 'required|string',
-            'attachment' => 'nullable|file|mimes:jpg,jpeg,png,pdf,heic,heif,webp|max:20480',
+            'attachment' => 'nullable|file|mimes:jpg,jpeg,png,webp,pdf|mimetypes:image/jpeg,image/png,image/webp,application/pdf|max:20480',
             'is_anonymous' => 'nullable|boolean',
+        ], [
+            'attachment.file'      => 'Bukti harus berupa file yang valid.',
+            'attachment.mimes'     => 'Format bukti harus JPG, PNG, WebP, atau PDF.',
+            'attachment.mimetypes' => 'Format bukti harus JPG, PNG, WebP, atau PDF.',
+            'attachment.max'       => 'Ukuran bukti maksimal 20 MB.',
         ]);
 
         $isAnonymous = $request->has('is_anonymous');
@@ -69,12 +74,18 @@ class PengaduanController extends Controller
                         default                 => 'File gagal diupload (kode: ' . $errorCode . ')',
                     });
                 }
-                $ext = strtolower($file->getClientOriginalExtension() ?: 'jpg');
-                if (!in_array($ext, ['jpg', 'jpeg', 'png', 'gif', 'webp', 'heic', 'heif', 'pdf'])) {
-                    $ext = 'jpg';
+                $mime = strtolower($file->getMimeType() ?? '');
+                $ext = match ($mime) {
+                    'image/jpeg', 'image/jpg' => 'jpg',
+                    'image/png'               => 'png',
+                    'image/webp'              => 'webp',
+                    'application/pdf'         => 'pdf',
+                    default                   => null,
+                };
+                if ($ext === null) {
+                    throw new \RuntimeException('Format bukti tidak diizinkan. Gunakan JPG, PNG, WebP, atau PDF.');
                 }
 
-                $mime = strtolower($file->getMimeType() ?? '');
                 if (in_array($mime, ['image/jpeg', 'image/jpg', 'image/webp'], true)) {
                     $attachmentPath = ImageCompressor::compress($file, 'attachments');
                 } else {

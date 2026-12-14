@@ -345,20 +345,28 @@ class TicketController extends Controller
             'reporter_phone' => 'required|string|max:20',
             'title'          => 'required|string|max:255',
             'description'    => 'required|string|min:10',
-            'attachment'     => 'nullable|file|mimes:jpg,jpeg,png,pdf,heic,heif,webp|max:20480',
+            'attachment'     => 'nullable|file|mimes:jpg,jpeg,png,webp,pdf|mimetypes:image/jpeg,image/png,image/webp,application/pdf|max:20480',
+        ], [
+            'attachment.file'      => 'Lampiran harus berupa file yang valid.',
+            'attachment.mimes'     => 'Format lampiran harus JPG, PNG, WebP, atau PDF.',
+            'attachment.mimetypes' => 'Format lampiran harus JPG, PNG, WebP, atau PDF.',
+            'attachment.max'       => 'Ukuran lampiran maksimal 20 MB.',
         ]);
 
         $attachmentPath = null;
         if ($request->hasFile('attachment')) {
             $file = $request->file('attachment');
             if ($file->isValid()) {
-                $ext = $file->guessExtension();
-                if (!$ext) {
-                    $ext = $file->getClientOriginalExtension() ?? 'jpg';
-                }
-                $ext = strtolower($ext);
-                if (!in_array($ext, ['jpg', 'jpeg', 'png', 'gif', 'webp', 'heic', 'heif', 'pdf'])) {
-                    $ext = 'jpg';
+                $mime = strtolower($file->getMimeType() ?? '');
+                $ext = match ($mime) {
+                    'image/jpeg', 'image/jpg' => 'jpg',
+                    'image/png'               => 'png',
+                    'image/webp'              => 'webp',
+                    'application/pdf'         => 'pdf',
+                    default                   => null,
+                };
+                if ($ext === null) {
+                    return back()->withErrors(['attachment' => 'Format lampiran tidak diizinkan. Gunakan JPG, PNG, WebP, atau PDF.'])->withInput();
                 }
                 $filename = Str::random(40) . '.' . $ext;
                 Storage::disk('public')->put('attachments/' . $filename, $file->get());
